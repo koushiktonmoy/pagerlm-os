@@ -2,6 +2,9 @@
 
 Modern Large Language Model (LLM) inference is computationally costly and typically depends on expensive, high-VRAM GPUs that not everyone has access to. **PagerLM-OS** enables local LLM inference on everyday GPU-less machines by loading models into standard system RAM under a custom user-space Operating System kernel—applying **demand paging**, **bounded physical frame pools**, **page replacement policies** (`FIFO`, `LRU`, `CLOCK`, Belady's `OPTIMAL`), **`I/O Interlock` pinning**, and **five-state Process Control Blocks (PCBs)** to keep memory usage strictly bounded and accelerate token generation.
 
+![PagerLM-OS Localhost Web Inspector](screencapture.png)
+*Live Localhost Web Inspector showing the bounded Physical RAM Frame Pool, 34-page Virtual Address Space strip, Virtual Memory Page Table, PCB Queue, and Real-Time Kernel Trap & Paging Event Log.*
+
 ---
 
 ## Features
@@ -42,6 +45,12 @@ cd pagerlm-os
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+**Windows (Git Bash):**
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
 ```
 
 **Linux / macOS:**
@@ -91,8 +100,9 @@ pytest -v
 ```
 
 ### 5. Reproduce Benchmarks
+Writes policy simulation and isolated-subprocess benchmark results to `./runs/report/`:
 ```bash
-python experiments/report_benchmarks.py --config sysgen.yaml --out-dir ./runs/report
+python experiments/report_benchmarks.py
 ```
 
 ---
@@ -129,7 +139,7 @@ Measured on `HuggingFaceTB/SmolLM2-360M-Instruct` (690.12 MB on disk, 34 virtual
 ## Project Structure
 
 ```text
-pagerlm_os/
+pagerlm-os/
 ├── src/pagerlm/
 │   ├── cli.py                   # CLI entrypoint (init-model, serve, run, baseline-oom)
 │   ├── config.py                # SYSGEN YAML configuration loader
@@ -144,7 +154,6 @@ pagerlm_os/
 ├── runs/                        # Recorded benchmark metrics & traces
 ├── sysgen.yaml                  # Default kernel configuration
 ├── pyproject.toml               # Package metadata & dependencies
-└── cse323_report.pdf            # Compiled technical report
+├── screencapture.png            # Live Web Inspector UI screenshot
+└── Report.pdf                   # Compiled technical report
 ```
-
----
