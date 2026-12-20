@@ -35,12 +35,17 @@ Modern Large Language Model (LLM) inference is computationally costly and typica
 
 ## Video Demo
 
-> **2–5 Minute Walkthrough Demo**  
-> <!-- Option A (Native GitHub Player): Edit this README on GitHub.com and drag-and-drop your .mp4 right below this comment. -->
-> <!-- Option B (YouTube / Loom): Replace YOUR_VIDEO_URL below with your unlisted YouTube link. -->
-> [![Watch the PagerLM-OS Demo](https://img.shields.io/badge/▶%20Watch%20Demo%20Video-Coming%20Soon-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#video-demo)
->
-> **What the demo covers:** zero-full-load VFS boot (`~323 MB` RSS for a `690 MB` model) → live slow-motion `FIFO` demand paging at `M=2` frames → enabling `I/O Interlock` (`Page 0` pinning) & Belady's `OPTIMAL` lookahead → live EAT/fault-rate drop → `pytest` parity verification.
+<div align="center">
+
+[![PagerLM-OS Live Demo Video](https://img.youtube.com/vi/bPY3lNPjdkE/hqdefault.jpg)](https://youtu.be/bPY3lNPjdkE)
+
+[![Watch Demo on YouTube](https://img.shields.io/badge/▶%20Watch%20Demo%20Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/bPY3lNPjdkE)
+
+*Direct link: https://youtu.be/bPY3lNPjdkE*
+
+</div>
+
+**What the demo covers:** zero-full-load VFS boot (`~323 MB` RSS for a `690 MB` model) → live slow-motion `FIFO` demand paging at `M=2` frames → enabling `I/O Interlock` (`Page 0` pinning) & Belady's `OPTIMAL` lookahead → live EAT/fault-rate drop → `pytest` parity verification.
 
 ---
 

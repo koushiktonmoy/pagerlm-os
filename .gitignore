@@ -23,9 +23,10 @@ model_store/
 main.tex
 main_template_original.tex
 
-# Local-only markdown notes (keep README.md as the single repo markdown file)
+# Local-only markdown notes & recording script (keep README.md as the single repo markdown file)
 USER_MANUAL.md
 runs/report/summary.md
+demo_script.txt
 
 # OS / Editor files
 .DS_Store
