@@ -1,0 +1,38 @@
+system:
+  profile: "tiny-test"                          # tiny-test | dev | demo | stress
+  model_id_or_path: "HuggingFaceTB/SmolLM2-360M-Instruct"
+  cache_dir: "./model_store"
+  compute_threads: 2                            # Tuned for Intel Core i5-6200U (2C/4T)
+  seed: 42
+
+memory:
+  layer_pool_frames: 2                          # Physical RAM frames for model layers (set 1 for strict single-frame!)
+  ram_budget_mb: 128                            # Configured RAM pool cap (MB)
+  replacement_policy: "FIFO"                    # FIFO | LRU | CLOCK | OPTIMAL
+  prepaging_enabled: false                      # Enabled in Milestone 3
+  pin_embedding_page: false                     # Pin Page 0 in RAM when frames >= 2
+  kv_block_size_tokens: 16
+  max_kv_blocks: 128
+  enable_cow_prefix: false
+  swap_file_path: "./runtime/vdisk_swap.bin"
+
+scheduler:
+  policy: "FCFS"                                # FCFS | RR | SJF | MLFQ | CSCAN_SWEEP
+  rr_quantum_tokens: 4
+  sjf_alpha: 0.5
+  aging_threshold_ticks: 10
+  enable_banker_admission: false
+
+reliability_and_security:
+  wal_enabled: false
+  wal_path: "./runtime/journal.wal"
+  checkpoint_interval_tokens: 4
+  enforce_access_matrix: true
+  verify_page_sha256: false
+  max_prompt_tokens: 1024
+
+web:
+  host: "127.0.0.1"
+  port: 8000
+  ws_push_interval_ms: 50
+  step_delay_ms: 0                              # Adjust live in UI (0-500ms) to inspect swaps in slow motion

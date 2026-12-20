@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagerLM-OS — Live Kernel &amp; Virtual Memory Inspector</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot live" id="ws-dot"></span>
+      <div>
+        <h1>PagerLM-OS <span class="badge">Milestone 1 Kernel Inspector</span></h1>
+        <p id="model-subtitle">Initializing VFS .safetensors manifest...</p>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi">
+        <span class="kpi-label">Process RSS vs Model Disk</span>
+        <span class="kpi-val" id="kpi-rss">-- / -- MB</span>
+        <span class="kpi-sub" id="kpi-compression">Compression: --x</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Page Hits / Faults</span>
+        <span class="kpi-val" id="kpi-hits-faults">0 / 0</span>
+        <span class="kpi-sub" id="kpi-fault-rate">Fault Rate p = 0.00</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Effective Access Time (EAT)</span>
+        <span class="kpi-val" id="kpi-eat">0.00 ms</span>
+        <span class="kpi-sub" id="kpi-disk-read">Disk Read: 0.0 MB</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Throughput</span>
+        <span class="kpi-val" id="kpi-tps">0.00 tok/s</span>
+        <span class="kpi-sub" id="kpi-tokens">Generated: 0 tokens</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <!-- Control & Prompt Submission Bar -->
+    <section class="panel span-full control-panel">
+      <form id="prompt-form" class="prompt-row">
+        <div class="field grow">
+          <label for="prompt-input">User Process Prompt (Syscall: <code>submit_prompt</code>)</label>
+          <input id="prompt-input" type="text" value="Explain what a Page Fault is in two short sentences." required />
+        </div>
+        <div class="field">
+          <label for="max-tokens-input">Max Tokens</label>
+          <input id="max-tokens-input" type="number" min="1" max="256" value="32" />
+        </div>
+        <button type="submit" class="btn-primary">Fork &amp; Run PCB</button>
+      </form>
+
+      <div class="policy-row">
+        <div class="field">
+          <label for="frames-select">Physical RAM Frames</label>
+          <select id="frames-select">
+            <option value="1">1 Frame (Strict Single-Frame)</option>
+            <option value="2">2 Frames</option>
+            <option value="3">3 Frames</option>
+            <option value="4">4 Frames</option>
+            <option value="8">8 Frames</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="policy-select">Replacement Policy (Ch 9)</label>
+          <select id="policy-select">
+            <option value="FIFO">FIFO</option>
+            <option value="LRU">LRU</option>
+            <option value="CLOCK">CLOCK (Second-Chance)</option>
+            <option value="OPTIMAL">OPTIMAL (Belady Lookahead)</option>
+          </select>
+        </div>
+        <div class="field checkbox-field">
+          <label>
+            <input type="checkbox" id="pin-embed-toggle" />
+            Pin Page 0 (I/O Interlock)
+          </label>
+        </div>
+        <div class="field slider-field">
+          <label for="delay-slider">Slow-Motion Delay: <strong id="delay-label">0 ms</strong></label>
+          <input id="delay-slider" type="range" min="0" max="350" step="10" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Physical RAM Frame Pool + Virtual Layer Strip -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Physical RAM Frame Pool</h2>
+        <span class="legend">
+          <i class="swatch free"></i>FREE
+          <i class="swatch io"></i>IO_LOADING
+          <i class="swatch cpu"></i>CPU_ACTIVE
+          <i class="swatch res"></i>RESIDENT
+          <i class="swatch pin"></i>PINNED
+        </span>
+      </div>
+      <div id="frames-container" class="frames-grid"></div>
+
+      <h3 class="subhead">Virtual Address Space — Model Layer Pages (<span id="pages-count">0</span> Pages)</h3>
+      <div id="layer-strip" class="layer-strip"></div>
+    </section>
+
+    <!-- Process (PCB) Table & Live Token Output -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Process Control Blocks (PCB Queue &amp; Output Stream)</h2>
+      </div>
+      <div id="pcb-container" class="pcb-list">
+        <div class="empty-hint">No processes submitted yet. Click <strong>Fork &amp; Run PCB</strong> above!</div>
+      </div>
+    </section>
+
+    <!-- Page Table Inspector -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Virtual Memory Page Table (Ch 9)</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Layer / Tensor Group</th>
+              <th>Frame</th>
+              <th>Valid</th>
+              <th>Pinned</th>
+              <th>Ref</th>
+              <th>Hits/Loads</th>
+              <th>Size</th>
+              <th>SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="page-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Real-Time Kernel Event Stream -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Real-Time Kernel Trap &amp; Paging Event Log</h2>
+        <button id="clear-log-btn" class="btn-small" type="button">Clear</button>
+      </div>
+      <div id="event-log" class="event-log"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

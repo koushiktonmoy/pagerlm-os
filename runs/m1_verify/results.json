@@ -1,0 +1,31 @@
+{
+  "run_id": "2026-12-06T16-12-57",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "scheduler_policy": "FCFS",
+  "replacement_policy": "FIFO",
+  "prepaging_enabled": false,
+  "processes": [
+    {
+      "pid": 1,
+      "state": "TERMINATED",
+      "priority": 1,
+      "phase": "DECODE",
+      "current_layer_pc": 33,
+      "prompt": "Explain what a Page Fault is in two short sentences.",
+      "system_prompt": "You are a concise Operating Systems tutor.",
+      "prompt_tokens": 33,
+      "generated_tokens": 32,
+      "max_new_tokens": 32,
+      "output_text": "A page fault is a situation where a program needs to access a page that is not in memory, resulting in a page fault and potentially causing the program to crash",
+      "aborted": false,
+      "error_message": null,
+      "predicted_burst_ms": 50.0,
+      "waiting_time_ms": 20.49,
+      "io_wait_ms": 29855.05,
+      "cpu_time_ms": 14042.36,
+      "turnaround_time_ms": 46716.63,
+      "page_hits": 0,
+      "page_faults": 1088
+    }
+  ]
+}

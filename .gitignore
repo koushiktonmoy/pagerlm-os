@@ -1,0 +1,34 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Downloaded HuggingFace model weights (690+ MB — exceeds GitHub 100 MB limit)
+# Re-generated locally with: pagerlm init-model --config sysgen.yaml
+model_store/
+
+# LaTeX sources & build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.tex
+main_template_original.tex
+
+# Local-only markdown notes (keep README.md as the single repo markdown file)
+USER_MANUAL.md
+runs/report/summary.md
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

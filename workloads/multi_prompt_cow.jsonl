@@ -1,0 +1,4 @@
+{"pid": 1, "arrival_ms": 0, "priority": 2, "max_new_tokens": 40, "system_prompt": "You are a concise OS tutor.", "prompt": "Explain a Process Control Block in two sentences."}
+{"pid": 2, "arrival_ms": 50, "priority": 1, "max_new_tokens": 20, "system_prompt": "You are a concise OS tutor.", "prompt": "What is a page fault?"}
+{"pid": 3, "arrival_ms": 100, "priority": 2, "max_new_tokens": 24, "system_prompt": "You are a concise OS tutor.", "prompt": "Define Belady's anomaly briefly."}
+{"pid": 4, "arrival_ms": 100, "priority": 3, "max_new_tokens": 32, "system_prompt": "You are a concise OS tutor.", "prompt": "Why does C-SCAN give uniform wait time?"}
