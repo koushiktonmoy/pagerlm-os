@@ -45,8 +45,6 @@ Modern Large Language Model (LLM) inference is computationally costly and typica
 
 </div>
 
-**What the demo covers:** zero-full-load VFS boot (`~323 MB` RSS for a `690 MB` model) → live slow-motion `FIFO` demand paging at `M=2` frames → enabling `I/O Interlock` (`Page 0` pinning) & Belady's `OPTIMAL` lookahead → live EAT/fault-rate drop → `pytest` parity verification.
-
 ---
 
 ## System Architecture
